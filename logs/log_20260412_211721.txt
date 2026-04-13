@@ -1,0 +1,41 @@
+2026-04-12 21:17:21,724 - INFO - === INICIO DE EJECUCIÓN ===
+2026-04-12 21:17:21,725 - INFO - === INICIO DEL PROCESO ETL ===
+2026-04-12 21:17:21,725 - INFO - Iniciando extracción de datos
+2026-04-12 21:17:21,822 - INFO - Conexión exitosa a MongoDB: Airbnb
+2026-04-12 21:17:21,831 - WARNING - Listings: colección vacía
+2026-04-12 21:17:21,832 - WARNING - Reviews: colección vacía
+2026-04-12 21:17:21,833 - WARNING - Calendar: colección vacía
+2026-04-12 21:17:21,833 - INFO - Extracción completa de todas las colecciones finalizada
+2026-04-12 21:17:21,834 - INFO - Extracción completada
+2026-04-12 21:17:21,834 - WARNING - No se pudo transformar Listings (datos vacíos)
+2026-04-12 21:17:21,834 - WARNING - No se pudo transformar Reviews (datos vacíos)
+2026-04-12 21:17:21,834 - WARNING - No se pudo transformar Calendar (datos vacíos)
+2026-04-12 21:17:21,834 - INFO - Iniciando fase de carga
+2026-04-12 21:17:21,839 - INFO - Conectado a SQLite: airbnb_analitica.db
+2026-04-12 21:17:21,839 - WARNING - No hay datos para cargar en listings
+2026-04-12 21:17:21,839 - WARNING - No hay datos para cargar en reviews
+2026-04-12 21:17:21,839 - WARNING - No hay datos para cargar en calendar
+2026-04-12 21:17:21,844 - ERROR - Error verificando tabla listings
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 86, in verificar_carga
+    cursor.execute(f"SELECT COUNT(*) FROM {nombre_tabla}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: listings
+2026-04-12 21:17:21,846 - ERROR - Error verificando tabla reviews
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 86, in verificar_carga
+    cursor.execute(f"SELECT COUNT(*) FROM {nombre_tabla}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: reviews
+2026-04-12 21:17:21,847 - ERROR - Error verificando tabla calendar
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 86, in verificar_carga
+    cursor.execute(f"SELECT COUNT(*) FROM {nombre_tabla}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: calendar
+2026-04-12 21:17:21,848 - WARNING - No hay datos para exportar a listings.xlsx
+2026-04-12 21:17:21,848 - WARNING - No hay datos para exportar a reviews.xlsx
+2026-04-12 21:17:21,848 - WARNING - No hay datos para exportar a calendar.xlsx
+2026-04-12 21:17:21,848 - INFO - Conexión a SQLite cerrada
+2026-04-12 21:17:21,848 - INFO - Fase de carga finalizada
+2026-04-12 21:17:21,848 - INFO - Proceso ETL finalizado correctamente

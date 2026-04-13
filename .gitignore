@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Datos pesados
+*.csv
+*.parquet
+*.zip
+*.xlsx
+
+# Logs
+*.log

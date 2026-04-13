@@ -1,0 +1,47 @@
+2026-04-12 22:31:13,657 - INFO - === INICIO DE EJECUCIÓN ===
+2026-04-12 22:31:13,657 - INFO - === INICIO DEL PROCESO ETL ===
+2026-04-12 22:31:13,657 - INFO - Iniciando extracción de datos
+2026-04-12 22:31:13,669 - INFO - Conexión exitosa a MongoDB: Airbnb
+2026-04-12 22:31:14,524 - INFO - Listings: 20000 registros extraídos
+2026-04-12 22:31:14,743 - INFO - Reviews: 20000 registros extraídos
+2026-04-12 22:31:14,828 - INFO - Calendar: 20000 registros extraídos
+2026-04-12 22:31:14,834 - INFO - Extracción completa de todas las colecciones finalizada
+2026-04-12 22:31:14,834 - INFO - Extracción completada
+2026-04-12 22:31:14,836 - INFO - Iniciando transformación de Listings
+2026-04-12 22:31:15,760 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:31:15,761 - INFO - Filas antes: 20000 | Filas después: 0
+2026-04-12 22:31:15,761 - INFO - Duplicados eliminados: 0
+2026-04-12 22:31:15,761 - INFO - Valores nulos eliminados: 358454
+2026-04-12 22:31:15,762 - INFO - Columna price normalizada correctamente
+2026-04-12 22:31:15,764 - INFO - Precios categorizados correctamente
+2026-04-12 22:31:15,764 - INFO - Amenities procesados correctamente
+2026-04-12 22:31:15,764 - INFO - Transformación de Listings completada
+2026-04-12 22:31:15,764 - INFO - Iniciando transformación de Reviews
+2026-04-12 22:31:15,845 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:31:15,846 - INFO - Filas antes: 20000 | Filas después: 19999
+2026-04-12 22:31:15,846 - INFO - Duplicados eliminados: 0
+2026-04-12 22:31:15,846 - INFO - Valores nulos eliminados: 1
+2026-04-12 22:31:15,874 - INFO - Comentarios limpiados correctamente
+2026-04-12 22:31:15,875 - INFO - Transformación de Reviews completada
+2026-04-12 22:31:15,875 - INFO - Iniciando transformación de Calendar
+2026-04-12 22:31:15,929 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:31:15,930 - INFO - Filas antes: 20000 | Filas después: 0
+2026-04-12 22:31:15,930 - INFO - Duplicados eliminados: 0
+2026-04-12 22:31:15,930 - INFO - Valores nulos eliminados: 40000
+2026-04-12 22:31:15,934 - INFO - Fechas transformadas correctamente desde date
+2026-04-12 22:31:15,934 - INFO - Disponibilidad categorizada correctamente
+2026-04-12 22:31:15,959 - INFO - Transformación de Calendar completada
+2026-04-12 22:31:15,960 - INFO - Iniciando fase de carga
+2026-04-12 22:31:15,963 - INFO - Conectado a SQLite: airbnb_analitica.db
+2026-04-12 22:31:15,963 - WARNING - No hay datos para cargar en Listings
+2026-04-12 22:31:16,054 - INFO - 19999 registros cargados en la tabla Reviews
+2026-04-12 22:31:16,054 - WARNING - No hay datos para cargar en Calendar
+2026-04-12 22:31:16,054 - WARNING - La tabla Listings no existe
+2026-04-12 22:31:16,063 - INFO - Tabla Reviews tiene 19999 registros
+2026-04-12 22:31:16,064 - WARNING - La tabla Calendar no existe
+2026-04-12 22:31:16,065 - WARNING - No hay datos para exportar a listings.xlsx
+2026-04-12 22:31:17,853 - INFO - Datos exportados a Excel: reviews.xlsx
+2026-04-12 22:31:17,854 - WARNING - No hay datos para exportar a calendar.xlsx
+2026-04-12 22:31:17,854 - INFO - Conexión a SQLite cerrada
+2026-04-12 22:31:17,854 - INFO - Fase de carga finalizada
+2026-04-12 22:31:17,854 - INFO - Proceso ETL finalizado correctamente

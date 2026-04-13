@@ -1,0 +1,1 @@
+mostrar_comparacion("Listings", listings, listings_limpio)

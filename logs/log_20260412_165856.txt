@@ -1,0 +1,53 @@
+2026-04-12 16:58:56,413 - INFO - === INICIO DE EJECUCIÓN ===
+2026-04-12 16:58:56,413 - INFO - === INICIO DEL PROCESO ETL ===
+2026-04-12 16:58:56,413 - INFO - Iniciando extracción de datos
+2026-04-12 16:59:01,491 - ERROR - Error de conexión a MongoDB
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\extraccion\extraccion.py", line 35, in conectar_mongodb
+    client.admin.command("ping")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\_csot.py", line 125, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\database.py", line 934, in command
+    with self._client._conn_for_reads(read_preference, session, operation=command_name) as (
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1885, in _conn_for_reads
+    server = self._select_server(read_preference, session, operation)
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1833, in _select_server
+    server = topology.select_server(
+        server_selector,
+    ...<2 lines>...
+        operation_id=operation_id,
+    )
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 428, in select_server
+    server = self._select_server(
+        selector,
+    ...<4 lines>...
+        operation_id=operation_id,
+    )
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 402, in _select_server
+    servers = self.select_servers(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers,
+    )
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 298, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers=deprioritized_servers,
+    )
+  File "C:\Users\mrios\Desktop\BI\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 359, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+        f"{self._error_message(selector)}, Timeout: {timeout}s, Topology Description: {self.description!r}"
+    )
+pymongo.errors.ServerSelectionTimeoutError: localhost:27017: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 5.0s, Topology Description: <TopologyDescription id: 69dc15a0471d1ed82ebce457, topology_type: Unknown, servers: [<ServerDescription ('localhost', 27017) server_type: Unknown, rtt: None, error=AutoReconnect('localhost:27017: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
+2026-04-12 16:59:01,497 - ERROR - No hay conexión a MongoDB
+2026-04-12 16:59:01,497 - ERROR - No hay conexión a MongoDB
+2026-04-12 16:59:01,497 - ERROR - No hay conexión a MongoDB
+2026-04-12 16:59:01,497 - INFO - Extracción completa de todas las colecciones finalizada
+2026-04-12 16:59:01,498 - INFO - Extracción completada
+2026-04-12 16:59:01,498 - WARNING - No se pudo transformar Listings (datos vacíos)
+2026-04-12 16:59:01,498 - WARNING - No se pudo transformar Reviews (datos vacíos)
+2026-04-12 16:59:01,498 - WARNING - No se pudo transformar Calendar (datos vacíos)
+2026-04-12 16:59:01,499 - INFO - Proceso ETL finalizado correctamente

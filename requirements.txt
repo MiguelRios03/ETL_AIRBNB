@@ -1,0 +1,6 @@
+pandas
+pymongo
+numpy
+notebook
+ipykernel
+datacompy #Este es para el desarrollador, para visualizar los cambios+

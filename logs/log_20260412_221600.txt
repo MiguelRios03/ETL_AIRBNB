@@ -1,0 +1,93 @@
+2026-04-12 22:16:00,118 - INFO - === INICIO DE EJECUCIÓN ===
+2026-04-12 22:16:00,119 - INFO - === INICIO DEL PROCESO ETL ===
+2026-04-12 22:16:00,119 - INFO - Iniciando extracción de datos
+2026-04-12 22:16:00,132 - INFO - Conexión exitosa a MongoDB: Airbnb
+2026-04-12 22:16:00,949 - INFO - Listings: 20000 registros extraídos
+2026-04-12 22:16:01,161 - INFO - Reviews: 20000 registros extraídos
+2026-04-12 22:16:01,250 - INFO - Calendar: 20000 registros extraídos
+2026-04-12 22:16:01,256 - INFO - Extracción completa de todas las colecciones finalizada
+2026-04-12 22:16:01,256 - INFO - Extracción completada
+2026-04-12 22:16:01,258 - INFO - Iniciando transformación de Listings
+2026-04-12 22:16:02,122 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:16:02,122 - INFO - Filas antes: 20000 | Filas después: 0
+2026-04-12 22:16:02,122 - INFO - Duplicados eliminados: 0
+2026-04-12 22:16:02,122 - INFO - Valores nulos eliminados: 358454
+2026-04-12 22:16:02,123 - INFO - Columna price normalizada correctamente
+2026-04-12 22:16:02,125 - INFO - Precios categorizados correctamente
+2026-04-12 22:16:02,125 - INFO - Amenities procesados correctamente
+2026-04-12 22:16:02,125 - INFO - Transformación de Listings completada
+2026-04-12 22:16:02,125 - INFO - Iniciando transformación de Reviews
+2026-04-12 22:16:02,204 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:16:02,204 - INFO - Filas antes: 20000 | Filas después: 19999
+2026-04-12 22:16:02,204 - INFO - Duplicados eliminados: 0
+2026-04-12 22:16:02,204 - INFO - Valores nulos eliminados: 1
+2026-04-12 22:16:02,235 - INFO - Comentarios limpiados correctamente
+2026-04-12 22:16:02,235 - INFO - Transformación de Reviews completada
+2026-04-12 22:16:02,235 - INFO - Iniciando transformación de Calendar
+2026-04-12 22:16:02,288 - INFO - Limpieza base ejecutada correctamente
+2026-04-12 22:16:02,289 - INFO - Filas antes: 20000 | Filas después: 0
+2026-04-12 22:16:02,289 - INFO - Duplicados eliminados: 0
+2026-04-12 22:16:02,289 - INFO - Valores nulos eliminados: 40000
+2026-04-12 22:16:02,291 - INFO - Fechas transformadas correctamente desde date
+2026-04-12 22:16:02,293 - INFO - Disponibilidad categorizada correctamente
+2026-04-12 22:16:02,326 - INFO - Transformación de Calendar completada
+2026-04-12 22:16:02,327 - INFO - Iniciando fase de carga
+2026-04-12 22:16:02,328 - INFO - Conectado a SQLite: airbnb_analitica.db
+2026-04-12 22:16:02,328 - WARNING - No hay datos para cargar en Listings
+2026-04-12 22:16:02,331 - ERROR - Error al cargar datos en Reviews
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 47, in cargar_a_sqlite
+    df.to_sql(nombre_tabla, self.conn, if_exists="replace", index=False)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\generic.py", line 3106, in to_sql
+    return sql.to_sql(
+           ~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<8 lines>...
+        method=method,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+           ~~~~~~~~~~~~~~~~~^
+        frame,
+        ^^^^^^
+    ...<9 lines>...
+        **engine_kwargs,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 2840, in to_sql
+    table.create()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 997, in create
+    self._execute_create()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\mrios\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\io\sql.py", line 2514, in _execute_create
+    conn.execute(stmt)
+    ~~~~~~~~~~~~^^^^^^
+sqlite3.OperationalError: table "Reviews" already exists
+2026-04-12 22:16:02,335 - WARNING - No hay datos para cargar en Calendar
+2026-04-12 22:16:02,335 - ERROR - Error verificando tabla Listings
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 86, in verificar_carga
+    cursor.execute(f"SELECT COUNT(*) FROM {nombre_tabla}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: Listings
+2026-04-12 22:16:02,344 - INFO - Tabla Reviews tiene 19999 registros
+2026-04-12 22:16:02,345 - ERROR - Error verificando tabla Calendar
+Traceback (most recent call last):
+  File "c:\Users\mrios\Desktop\BI\src\carga\carga.py", line 86, in verificar_carga
+    cursor.execute(f"SELECT COUNT(*) FROM {nombre_tabla}")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: Calendar
+2026-04-12 22:16:02,346 - WARNING - No hay datos para exportar a listings.xlsx
+2026-04-12 22:16:04,118 - INFO - Datos exportados a Excel: reviews.xlsx
+2026-04-12 22:16:04,118 - WARNING - No hay datos para exportar a calendar.xlsx
+2026-04-12 22:16:04,119 - INFO - Conexión a SQLite cerrada
+2026-04-12 22:16:04,119 - INFO - Fase de carga finalizada
+2026-04-12 22:16:04,119 - INFO - Proceso ETL finalizado correctamente
